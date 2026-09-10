@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Monitoring - EU AI Compliance</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #172033;
+}
+
+header {
+    background: #0b1f3a;
+    color: white;
+    padding: 20px 40px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.button {
+    background: #1769ff;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #64748b;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 18px;
+}
+
+.monitor-item {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.status-good {
+    color: green;
+    font-weight: bold;
+}
+
+.status-warning {
+    color: orange;
+    font-weight: bold;
+}
+
+@media(max-width: 800px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🔄 AI System Monitoring</h1>
+
+</header>
+
+
+<div class="container">
+
+<div class="top">
+
+<h2>Monitoring Dashboard</h2>
+
+<a href="/dashboard" class="button secondary">
+← Dashboard
+</a>
+
+</div>
+
+
+<!-- Statistics -->
+
+<div class="cards">
+
+<div class="card">
+
+<h3>1</h3>
+
+<p>Active AI Systems</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>✓</h3>
+
+<p>System Healthy</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>0</h3>
+
+<p>Critical Alerts</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>Today</h3>
+
+<p>Last Review</p>
+
+</div>
+
+</div>
+
+
+<!-- Monitoring Status -->
+
+<div class="panel">
+
+<h2>System Monitoring Status</h2>
+
+
+<div class="monitor-item">
+
+<strong>AI Recruitment Screening System</strong>
+
+<p>
+Model performance monitoring
+</p>
+
+<p class="status-good">
+
+● System Operating Normally
+
+</p>
+
+</div>
+
+
+<div class="monitor-item">
+
+<strong>Data Quality</strong>
+
+<p>
+Input data monitoring
+</p>
+
+<p class="status-good">
+
+● No Issues Detected
+
+</p>
+
+</div>
+
+
+<div class="monitor-item">
+
+<strong>Human Oversight</strong>
+
+<p>
+Human review availability
+</p>
+
+<p class="status-warning">
+
+● Review Recommended
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- Monitoring Information -->
+
+<div class="panel">
+
+<h2>Monitoring Requirements</h2>
+
+<p>
+
+AI systems should be regularly monitored to identify
+performance issues, risks, unexpected behaviour and
+potential compliance problems.
+
+</p>
+
+</div>
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Compliance Checklist</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .header {
+            background: #0b1f3a;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .task {
+            border: 1px solid #e1e6ef;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        .task-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .priority {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: #eef3ff;
+            font-size: 13px;
+        }
+
+        .checkbox {
+            float: right;
+            width: 20px;
+            height: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #1769ff;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>EU AI Act Compliance Generator</h1>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Compliance Checklist</h2>
+
+            <p>
+                Review the following potentially applicable
+                compliance tasks.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            {% for obligation in obligations %}
+
+            <div class="task">
+
+                <input type="checkbox"
+                       class="checkbox">
+
+                <div class="task-title">
+                    {{ obligation.title }}
+                </div>
+
+                <p>
+                    {{ obligation.description }}
+                </p>
+
+                <span class="priority">
+                    Priority: {{ obligation.priority }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="/dashboard" class="button">
+            Go to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

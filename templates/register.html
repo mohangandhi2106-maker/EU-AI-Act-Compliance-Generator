@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | EU AI Compliance</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+            linear-gradient(135deg,#071a33,#123d6a);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px;
+
+        }
+
+
+        .container {
+
+            width: 1000px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            box-shadow:
+            0 20px 50px rgba(0,0,0,0.3);
+
+        }
+
+
+        /* LEFT */
+
+        .left {
+
+            width: 45%;
+
+            background:
+            linear-gradient(135deg,
+            #1769ff,
+            #0b1f3a);
+
+            color: white;
+
+            padding: 60px 50px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+        }
+
+
+        .left h1 {
+
+            font-size: 34px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .left p {
+
+            color: #dbeafe;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+        }
+
+
+        .steps {
+
+            margin-top: 40px;
+
+        }
+
+
+        .step {
+
+            margin-bottom: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .number {
+
+            width: 32px;
+
+            height: 32px;
+
+            background: rgba(255,255,255,0.2);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-weight: bold;
+
+        }
+
+
+        /* RIGHT */
+
+        .right {
+
+            width: 55%;
+
+            padding: 45px 55px;
+
+        }
+
+
+        .right h2 {
+
+            font-size: 30px;
+
+            color: #172033;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .subtitle {
+
+            color: #718096;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            color: #344054;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border:
+            1px solid #d0d5dd;
+
+            border-radius: 8px;
+
+            margin-bottom: 16px;
+
+            font-size: 14px;
+
+            outline: none;
+
+        }
+
+
+        input:focus {
+
+            border-color: #1769ff;
+
+            box-shadow:
+            0 0 0 3px
+            rgba(23,105,255,0.1);
+
+        }
+
+
+        button {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #1769ff;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        button:hover {
+
+            background: #0d55d9;
+
+        }
+
+
+        .login {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #667085;
+
+            font-size: 14px;
+
+        }
+
+
+        .login a {
+
+            color: #1769ff;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+        }
+
+
+        .alert {
+
+            background: #ffe5e5;
+
+            color: #c62828;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        @media(max-width:800px) {
+
+            .left {
+                display: none;
+            }
+
+            .right {
+
+                width: 100%;
+
+                padding: 40px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+
+        <h1>Join EU AI Compliance 🚀</h1>
+
+
+        <p>
+
+            Create your account and manage your AI systems
+            with our compliance assessment platform.
+
+        </p>
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="number">1</div>
+
+                <span>Create Account</span>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="number">2</div>
+
+                <span>Add AI System</span>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="number">3</div>
+
+                <span>Run Compliance Assessment</span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+
+        <h2>Create Account ✨</h2>
+
+
+        <p class="subtitle">
+
+            Start managing your AI compliance today.
+
+        </p>
+
+
+        {% if error %}
+
+        <div class="alert">
+
+            {{ error }}
+
+        </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+
+            <label>Company Name</label>
+
+            <input
+                type="text"
+                name="company_name"
+                placeholder="Enter company name"
+                required
+            >
+
+
+            <label>Your Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                required
+            >
+
+
+            <button type="submit">
+
+                Create Account →
+
+            </button>
+
+
+        </form>
+
+
+
+        <div class="login">
+
+
+            Already have an account?
+
+            <a href="/login">
+
+                Login
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

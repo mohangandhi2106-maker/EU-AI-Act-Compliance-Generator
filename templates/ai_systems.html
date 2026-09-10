@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Systems - EU AI Compliance Generator</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f6f9;
+
+            color: #1f2937;
+
+        }
+
+
+        /* Header */
+
+        header {
+
+            background: #1f2937;
+
+            color: white;
+
+            padding: 20px 40px;
+
+        }
+
+
+        header h1 {
+
+            margin: 0;
+
+            font-size: 24px;
+
+        }
+
+
+        /* Main Container */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1100px;
+
+            margin: 40px auto;
+
+        }
+
+
+        h2 {
+
+            color: #1f2937;
+
+        }
+
+
+        /* Top Buttons */
+
+        .top-buttons {
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* Add System Form */
+
+        .form-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            margin-bottom: 40px;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        input,
+        textarea {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+        }
+
+
+        textarea {
+
+            resize: vertical;
+
+            min-height: 90px;
+
+        }
+
+
+        /* Buttons */
+
+        .button {
+
+            display: inline-block;
+
+            background: #2563eb;
+
+            color: white;
+
+            padding: 12px 20px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+        }
+
+
+        .button:hover {
+
+            background: #1d4ed8;
+
+        }
+
+
+        .secondary-button {
+
+            background: #6b7280;
+
+        }
+
+
+        .secondary-button:hover {
+
+            background: #4b5563;
+
+        }
+
+
+        /* AI System Cards */
+
+        .systems-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 20px;
+
+        }
+
+
+        .system-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 4px 10px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        .system-card h3 {
+
+            margin-top: 0;
+
+            color: #1f2937;
+
+        }
+
+
+        .system-card p {
+
+            color: #4b5563;
+
+            line-height: 1.6;
+
+        }
+
+
+        .system-info {
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .empty-message {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            color: #6b7280;
+
+            box-shadow:
+                0 4px 10px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+
+            header {
+
+                padding: 20px;
+
+            }
+
+
+            .container {
+
+                width: 92%;
+
+            }
+
+
+            .form-card {
+
+                padding: 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>
+        🤖 EU AI Compliance Generator
+    </h1>
+
+</header>
+
+
+
+<div class="container">
+
+
+    <!-- BACK BUTTON -->
+
+    <div class="top-buttons">
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="button secondary-button"
+        >
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+
+    <!-- PAGE TITLE -->
+
+    <h2>
+        AI Systems Management
+    </h2>
+
+
+
+    <!-- ADD AI SYSTEM FORM -->
+
+    <div class="form-card">
+
+
+        <h2>
+            Add New AI System
+        </h2>
+
+
+        <form method="POST">
+
+
+            <!-- SYSTEM NAME -->
+
+            <div class="form-group">
+
+                <label>
+
+                    AI System Name
+
+                </label>
+
+
+                <input
+                    type="text"
+                    name="system_name"
+                    placeholder="Example: AI Recruitment Screening System"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- PURPOSE -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Purpose
+
+                </label>
+
+
+                <textarea
+                    name="purpose"
+                    placeholder="Describe the purpose of the AI system"
+                    required
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- USERS -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Users
+
+                </label>
+
+
+                <input
+                    type="text"
+                    name="users"
+                    placeholder="Example: HR Team"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- DATA USED -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Data Used
+
+                </label>
+
+
+                <textarea
+                    name="data_used"
+                    placeholder="Example: CVs, applicant data"
+                    required
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- DEPLOYMENT -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Deployment Location
+
+                </label>
+
+
+                <input
+                    type="text"
+                    name="deployment_location"
+                    placeholder="Example: EU"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="button"
+            >
+
+                + Add AI System
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+
+    <!-- AI SYSTEMS LIST -->
+
+    <h2>
+
+        Your AI Systems
+
+    </h2>
+
+
+
+    {% if systems %}
+
+
+        <div class="systems-grid">
+
+
+            {% for system in systems %}
+
+
+                <div class="system-card">
+
+
+                    <!-- SYSTEM NAME -->
+
+                    <h3>
+
+                        🤖 {{ system.system_name }}
+
+                    </h3>
+
+
+
+                    <!-- PURPOSE -->
+
+                    <div class="system-info">
+
+                        <strong>
+
+                            Purpose:
+
+                        </strong>
+
+
+                        <p>
+
+                            {{ system.purpose }}
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- USERS -->
+
+                    <div class="system-info">
+
+                        <strong>
+
+                            Users:
+
+                        </strong>
+
+
+                        <p>
+
+                            {{ system.users }}
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- DATA USED -->
+
+                    <div class="system-info">
+
+                        <strong>
+
+                            Data Used:
+
+                        </strong>
+
+
+                        <p>
+
+                            {{ system.data_used }}
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- DEPLOYMENT LOCATION -->
+
+                    <div class="system-info">
+
+                        <strong>
+
+                            Deployment Location:
+
+                        </strong>
+
+
+                        <p>
+
+                            {{ system.deployment_location }}
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- START ASSESSMENT -->
+
+                    <a
+                        href="{{ url_for(
+                            'assessment',
+                            ai_system_id=system.id
+                        ) }}"
+                        class="button"
+                    >
+
+                        Start Assessment →
+
+                    </a>
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+
+    {% else %}
+
+
+        <!-- EMPTY MESSAGE -->
+
+        <div class="empty-message">
+
+
+            <h3>
+
+                No AI Systems Found
+
+            </h3>
+
+
+            <p>
+
+                Add your first AI system using the form above.
+
+            </p>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>

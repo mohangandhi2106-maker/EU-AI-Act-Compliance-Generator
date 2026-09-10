@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Compliance Agent</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+
+        .sidebar {
+            width: 250px;
+            background: #0b1f3a;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #36b7ff;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 13px 15px;
+            border-radius: 8px;
+        }
+
+        .menu a:hover,
+        .menu .active {
+            background: #1769ff;
+            color: white;
+        }
+
+        /* Main */
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+        }
+
+        .badge {
+            background: #e8f1ff;
+            color: #1769ff;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* Agent Card */
+
+        .agent-card {
+            max-width: 900px;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .agent-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background: #e8f1ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .agent-header h2 {
+            margin-bottom: 5px;
+        }
+
+        .agent-header p {
+            color: #64748b;
+        }
+
+        /* Input */
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            resize: vertical;
+            border: 1px solid #d9e1ec;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #1769ff;
+        }
+
+        .ask-button {
+            margin-top: 15px;
+            background: #1769ff;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .ask-button:hover {
+            background: #0d55d9;
+        }
+
+        /* Response */
+
+        .response {
+            margin-top: 30px;
+            padding: 22px;
+            background: #f5f9ff;
+            border-left: 4px solid #1769ff;
+            border-radius: 10px;
+        }
+
+        .response h3 {
+            margin-bottom: 12px;
+        }
+
+        .response p {
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff8e1;
+            border-radius: 9px;
+            font-size: 13px;
+            color: #665500;
+        }
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 190px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            EU <span>AI</span> Compliance
+        </div>
+
+        <nav class="menu">
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="#">AI Systems</a>
+
+            <a href="#">Assessments</a>
+
+            <a href="#">Requirements</a>
+
+            <a href="#">Checklists</a>
+
+            <a href="#">Documents</a>
+
+            <a href="#">Evidence</a>
+
+            <a href="#">Monitoring</a>
+
+            <a href="#">Audit Trail</a>
+
+            <a href="/agent" class="active">
+                🤖 AI Compliance Agent
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h1>AI Compliance Agent</h1>
+
+            <div class="badge">
+                AI Assistant
+            </div>
+
+        </div>
+
+
+        <div class="agent-card">
+
+            <div class="agent-header">
+
+                <div class="agent-icon">
+                    🤖
+                </div>
+
+                <div>
+                    <h2>Ask the AI Compliance Agent</h2>
+
+                    <p>
+                        Get guidance about your potential EU AI Act
+                        compliance requirements.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form method="POST">
+
+                <textarea
+                    name="question"
+                    placeholder="Ask a question... Example: What is high risk AI?"
+                    required
+                ></textarea>
+
+                <button
+                    type="submit"
+                    class="ask-button"
+                >
+                    Ask Compliance Agent →
+                </button>
+
+            </form>
+
+
+            {% if response %}
+
+            <div class="response">
+
+                <h3>🤖 Agent Response</h3>
+
+                <p>
+                    {{ response }}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="disclaimer">
+
+                ⚠️ <b>Important:</b>
+                This AI assistant provides preliminary guidance
+                and does not provide legal advice or a definitive
+                legal classification. Human or legal review is
+                recommended.
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

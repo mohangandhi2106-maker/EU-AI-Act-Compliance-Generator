@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Documents - EU AI Compliance</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #0b1f3a;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #36b7ff;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu .active {
+            background: #1769ff;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+        }
+
+        .user {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        /* INTRO */
+
+        .intro {
+            background: #0b1f3a;
+            color: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* DOCUMENT PANEL */
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+        }
+
+        .document {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #e1e6ef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .document:last-child {
+            margin-bottom: 0;
+        }
+
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: #eef5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .document-info h3 {
+            margin-bottom: 6px;
+        }
+
+        .document-info p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #1769ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .button:hover {
+            background: #0d55d9;
+        }
+
+        .generate {
+            background: #0f766e;
+        }
+
+        .generate:hover {
+            background: #0b5f59;
+        }
+
+        .missing {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #e2e8f0;
+            color: #475569;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .document {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            EU <span>AI</span> Compliance
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('dashboard') }}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('ai_systems') }}">
+                🤖 AI Systems
+            </a>
+
+            <a href="{{ url_for('assessments') }}">
+                📋 Assessments
+            </a>
+
+            <a href="{{ url_for('requirements') }}">
+                ✅ Requirements
+            </a>
+
+            <a href="{{ url_for('checklists') }}">
+                ☑️ Checklists
+            </a>
+
+            <a href="{{ url_for('documents') }}" class="active">
+                📄 Documents
+            </a>
+
+            <a href="{{ url_for('evidence') }}">
+                📁 Evidence
+            </a>
+
+            <a href="{{ url_for('monitoring') }}">
+                🔄 Monitoring
+            </a>
+
+            <a href="{{ url_for('audit_trail') }}">
+                📝 Audit Trail
+            </a>
+
+            <a href="{{ url_for('agent') }}">
+                💬 AI Compliance Agent
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h1>Documents</h1>
+
+            <div class="user">
+                👤 {{ session.get("user_name", "User") }}
+            </div>
+
+        </div>
+
+
+        <div class="intro">
+
+            <h2>Compliance Documents</h2>
+
+            <p>
+                View and generate compliance assessment reports
+                based on your completed AI system assessments.
+            </p>
+
+        </div>
+
+
+        <div class="panel">
+
+            <h2>Generated Documents</h2>
+
+
+            {% if documents %}
+
+                {% for document in documents %}
+
+                    <div class="document">
+
+                        <div class="document-info">
+
+                            <div class="file-icon">
+                                📄
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    {{ document.file_name }}
+                                </h3>
+
+                                <p>
+                                    AI System:
+                                    <strong>
+                                        {{ document.system_name }}
+                                    </strong>
+                                    <br>
+
+                                    Assessment ID:
+                                    <strong>
+                                        {{ document.assessment_id }}
+                                    </strong>
+                                    <br>
+
+                                    Created:
+                                    {{ document.created_at }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            {% if document.exists %}
+
+                                <a
+                                    href="{{ url_for(
+                                        'generate_document',
+                                        assessment_id=document.assessment_id
+                                    ) }}"
+                                    class="button"
+                                >
+                                    ⬇ Download PDF
+                                </a>
+
+                            {% else %}
+
+                                <a
+                                    href="{{ url_for(
+                                        'generate_document',
+                                        assessment_id=document.assessment_id
+                                    ) }}"
+                                    class="button generate"
+                                >
+                                    📄 Generate PDF
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+
+                    <h3>No Documents Available</h3>
+
+                    <p>
+                        Complete an assessment to generate
+                        your compliance report.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

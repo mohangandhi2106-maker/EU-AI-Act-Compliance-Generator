@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessments - EU AI Compliance</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #0b1f3a;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #36b7ff;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu .active {
+            background: #1769ff;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+        }
+
+        .user {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        /* INTRO */
+
+        .intro {
+            background: #0b1f3a;
+            color: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* PANEL */
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+        }
+
+        /* ASSESSMENT CARD */
+
+        .assessment {
+            border: 1px solid #e1e6ef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .assessment:last-child {
+            margin-bottom: 0;
+        }
+
+        .assessment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .assessment-header h3 {
+            font-size: 19px;
+        }
+
+        .assessment p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #eef2f7;
+            color: #475569;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #1769ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #0d55d9;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        .empty h3 {
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .assessment-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            EU <span>AI</span> Compliance
+        </div>
+
+        <nav class="menu">
+
+            <a href="{{ url_for('dashboard') }}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('ai_systems') }}">
+                🤖 AI Systems
+            </a>
+
+            <a href="{{ url_for('assessments') }}" class="active">
+                📋 Assessments
+            </a>
+
+            <a href="{{ url_for('requirements') }}">
+                ✅ Requirements
+            </a>
+
+            <a href="{{ url_for('checklists') }}">
+                ☑️ Checklists
+            </a>
+
+            <a href="{{ url_for('documents') }}">
+                📄 Documents
+            </a>
+
+            <a href="{{ url_for('evidence') }}">
+                📁 Evidence
+            </a>
+
+            <a href="{{ url_for('monitoring') }}">
+                🔄 Monitoring
+            </a>
+
+            <a href="{{ url_for('audit_trail') }}">
+                📝 Audit Trail
+            </a>
+
+            <a href="{{ url_for('agent') }}">
+                💬 AI Compliance Agent
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h1>Assessments</h1>
+
+            <div class="user">
+                👤 {{ session.get("user_name", "User") }}
+            </div>
+
+        </div>
+
+
+        <!-- INTRO -->
+
+        <div class="intro">
+
+            <h2>AI System Assessments</h2>
+
+            <p>
+                View your previous assessments and start a new
+                assessment for an AI system.
+            </p>
+
+        </div>
+
+
+        <!-- ASSESSMENTS -->
+
+        <div class="panel">
+
+            <h2>Assessment History</h2>
+
+            {% if assessments %}
+
+                {% for assessment in assessments %}
+
+                    <div class="assessment">
+
+                        <div class="assessment-header">
+
+                            <h3>
+                                🤖 {{ assessment.system_name }}
+                            </h3>
+
+                            <span class="badge status">
+                                {{ assessment.assessment_status }}
+                            </span>
+
+                        </div>
+
+
+                        <p>
+                            Assessment ID:
+                            <strong>
+                                #{{ assessment.assessment_id }}
+                            </strong>
+                        </p>
+
+
+                        <p>
+                            Assessment Date:
+                            <strong>
+                                {{ assessment.created_at }}
+                            </strong>
+                        </p>
+
+
+                        <div class="details">
+
+                            <span class="badge">
+                                AI System ID:
+                                {{ assessment.ai_system_id }}
+                            </span>
+
+                            <span class="badge">
+                                Status:
+                                {{ assessment.assessment_status }}
+                            </span>
+
+                        </div>
+
+
+                        <a
+                            href="{{ url_for(
+                                'assessment',
+                                ai_system_id=assessment.ai_system_id
+                            ) }}"
+                            class="button"
+                        >
+                            📋 Start / Review Assessment
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+
+                    <h3>No Assessments Found</h3>
+
+                    <p>
+                        You have not completed any AI system assessments yet.
+                    </p>
+
+                    <br>
+
+                    <a
+                        href="{{ url_for('ai_systems') }}"
+                        class="button"
+                    >
+                        🤖 Go to AI Systems
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

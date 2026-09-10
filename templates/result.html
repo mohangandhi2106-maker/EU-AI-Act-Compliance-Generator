@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment Result | EU AI Compliance</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #0b1f3a;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            padding-left: 10px;
+        }
+
+        .logo span {
+            color: #42b9ff;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #91a1b8;
+            margin: 20px 10px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 14px;
+            margin: 5px 0;
+            color: #c9d4e5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            background: #16375f;
+            color: white;
+        }
+
+        .nav-link.active {
+            background: #1769ff;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 70px;
+            background: white;
+            border-bottom: 1px solid #e5e9f2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .topbar-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .status {
+            background: #e9f8ef;
+            color: #198754;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* CONTENT */
+
+        .content {
+            max-width: 1050px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .breadcrumb {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-description {
+            color: #667085;
+            margin-bottom: 28px;
+        }
+
+        /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            border: 1px solid #e5e9f2;
+            border-radius: 15px;
+            padding: 24px;
+        }
+
+        .summary-label {
+            font-size: 12px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            margin-bottom: 10px;
+        }
+
+        .system-name {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .assessment-id {
+            color: #667085;
+            margin-top: 7px;
+            font-size: 13px;
+        }
+
+        /* RISK */
+
+        .risk-card {
+            background: linear-gradient(135deg, #0b1f3a, #173f70);
+            color: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .risk-label {
+            color: #a9c5e8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .risk-level {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .risk-description {
+            color: #d5e1f1;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+        .risk-note {
+            margin-top: 18px;
+            background: rgba(255,255,255,.1);
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            color: #d9e6f5;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            border: 1px solid #e5e9f2;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .card-header p {
+            color: #7a8494;
+            font-size: 13px;
+        }
+
+        /* REQUIREMENTS */
+
+        .requirement {
+            border: 1px solid #e4e8ef;
+            border-radius: 11px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .requirement:last-child {
+            margin-bottom: 0;
+        }
+
+        .requirement-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .requirement-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .priority {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            background: #eef4ff;
+            color: #1769ff;
+        }
+
+        .requirement-description {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 9px;
+        }
+
+        /* AI */
+
+        .ai-card {
+            background: #f8fbff;
+            border: 1px solid #dcecff;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .ai-icon {
+            width: 42px;
+            height: 42px;
+            background: #1769ff;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .ai-title {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .ai-subtitle {
+            color: #718096;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .ai-response {
+            background: white;
+            border: 1px solid #e1e8f2;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.7;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        /* DISCLAIMER */
+
+        .disclaimer {
+            background: #fff8e6;
+            border: 1px solid #f4dfad;
+            border-radius: 10px;
+            padding: 15px;
+            color: #795b12;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .primary {
+            background: #1769ff;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #0d55d9;
+        }
+
+        .secondary {
+            background: #eef3f9;
+            color: #243b53;
+        }
+
+        .secondary:hover {
+            background: #e1e8f0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                margin-left: 210px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .requirement-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            EU AI <span>Compliance</span>
+        </div>
+
+        <div class="menu-title">Main</div>
+
+        <a href="/dashboard" class="nav-link">
+            🏠 Dashboard
+        </a>
+
+        <a href="#" class="nav-link">
+            🤖 AI Systems
+        </a>
+
+        <a href="#" class="nav-link active">
+            📋 Assessments
+        </a>
+
+        <a href="#" class="nav-link">
+            ✅ Checklists
+        </a>
+
+        <a href="#" class="nav-link">
+            📄 Documents
+        </a>
+
+        <div class="menu-title">Compliance</div>
+
+        <a href="#" class="nav-link">
+            📁 Evidence
+        </a>
+
+        <a href="#" class="nav-link">
+            🔔 Monitoring
+        </a>
+
+        <a href="#" class="nav-link">
+            🕒 Audit Trail
+        </a>
+
+        <div class="menu-title">AI Assistant</div>
+
+        <a href="/agent" class="nav-link">
+            ✨ AI Compliance Agent
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+                Assessment Result
+            </div>
+
+            <div class="status">
+                ✓ Assessment Completed
+            </div>
+
+        </header>
+
+
+        <section class="content">
+
+            <div class="breadcrumb">
+                Dashboard / Assessments / Result
+            </div>
+
+            <h1 class="page-title">
+                Compliance Assessment Result
+            </h1>
+
+            <p class="page-description">
+                Review the preliminary risk assessment and potentially
+                applicable compliance requirements.
+            </p>
+
+
+            <!-- SUMMARY -->
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="summary-label">
+                        AI System
+                    </div>
+
+                    <div class="system-name">
+                        {{ system_name }}
+                    </div>
+
+                    <div class="assessment-id">
+                        Assessment ID: #{{ assessment_id }}
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-label">
+                        Assessment Status
+                    </div>
+
+                    <div class="system-name">
+                        Completed
+                    </div>
+
+                    <div class="assessment-id">
+                        Preliminary analysis
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-label">
+                        Requirements Found
+                    </div>
+
+                    <div class="system-name">
+                        {{ obligations|length }}
+                    </div>
+
+                    <div class="assessment-id">
+                        Potentially applicable
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK -->
+
+            <div class="risk-card">
+
+                <div class="risk-label">
+                    Preliminary Risk Assessment
+                </div>
+
+                <div class="risk-level">
+                    {{ risk_level }}
+                </div>
+
+                <div class="risk-description">
+                    Based on the information provided during the assessment,
+                    this system has been assigned a preliminary risk level
+                    for compliance review.
+                </div>
+
+                <div class="risk-note">
+                    ⚠️ This result is not a definitive legal classification.
+                    Actual EU AI Act applicability depends on the specific
+                    facts, intended purpose and applicable legal provisions.
+                </div>
+
+            </div>
+
+
+            <!-- REQUIREMENTS -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+                        Potentially Applicable Requirements
+                    </h2>
+
+                    <p>
+                        Review each item and determine the appropriate
+                        compliance action.
+                    </p>
+
+                </div>
+
+
+                {% for obligation in obligations %}
+
+                <div class="requirement">
+
+                    <div class="requirement-top">
+
+                        <div class="requirement-title">
+                            {{ obligation.title }}
+                        </div>
+
+                        <div class="priority">
+                            {{ obligation.priority }} Priority
+                        </div>
+
+                    </div>
+
+                    <div class="requirement-description">
+                        {{ obligation.description }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- AI EXPLANATION -->
+
+            {% if ai_explanation %}
+
+            <div class="card ai-card">
+
+                <div class="ai-header">
+
+                    <div class="ai-icon">
+                        🤖
+                    </div>
+
+                    <div>
+
+                        <div class="ai-title">
+                            AI Compliance Explanation
+                        </div>
+
+                        <div class="ai-subtitle">
+                            Generated by the AI Compliance Agent
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-response">
+                    {{ ai_explanation }}
+                </div>
+
+
+                <div class="disclaimer">
+                    <b>AI Guidance:</b>
+                    This AI-generated explanation provides preliminary
+                    guidance based on the assessment information. It does
+                    not constitute legal advice or a definitive legal
+                    classification. Human or legal review is recommended.
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- NEXT STEPS -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h2>
+                        Next Steps
+                    </h2>
+
+                    <p>
+                        Continue managing your AI system compliance workflow.
+                    </p>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <a
+    href="/checklist/{{ ai_system_id }}"
+    class="button primary"
+>
+    ✅ View Checklist
+</a>
+
+                    <a
+                        href="/generate-document/{{ assessment_id }}"
+                        class="button primary"
+                    >
+                        📄 Generate Compliance PDF
+                    </a>
+
+                    <a
+                        href="/agent"
+                        class="button secondary"
+                    >
+                        🤖 Ask AI Compliance Agent
+                    </a>
+
+                    <a
+                        href="/dashboard"
+                        class="button secondary"
+                    >
+                        ← Back to Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

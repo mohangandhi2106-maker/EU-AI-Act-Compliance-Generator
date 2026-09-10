@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checklists - EU AI Compliance</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #0b1f3a;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #36b7ff;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover,
+        .menu .active {
+            background: #1769ff;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+        }
+
+        .user {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        /* INTRO */
+
+        .intro {
+            background: #0b1f3a;
+            color: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* PANEL */
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+        }
+
+        /* TASK */
+
+        .task {
+            border: 1px solid #e1e6ef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: 0.2s;
+        }
+
+        .task:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 16px rgba(0,0,0,0.06);
+        }
+
+        .task:last-child {
+            margin-bottom: 0;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .task-header h3 {
+            font-size: 18px;
+        }
+
+        .task-description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* STATUS */
+
+        .status-button {
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pending-button {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .pending-button:hover {
+            background: #fde68a;
+        }
+
+        .completed-button {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .completed-button:hover {
+            background: #bbf7d0;
+        }
+
+        /* PRIORITY */
+
+        .priority-high {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority-low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .system-name {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .completed-date {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        .empty h3 {
+            margin-bottom: 8px;
+            color: #334155;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .task-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            EU <span>AI</span> Compliance
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="{{ url_for('dashboard') }}">
+                🏠 Dashboard
+            </a>
+
+            <a href="{{ url_for('ai_systems') }}">
+                🤖 AI Systems
+            </a>
+
+            <a href="{{ url_for('assessments') }}">
+                📋 Assessments
+            </a>
+
+            <a href="{{ url_for('requirements') }}">
+                ✅ Requirements
+            </a>
+
+            <a href="{{ url_for('checklists') }}" class="active">
+                ☑️ Checklists
+            </a>
+
+            <a href="{{ url_for('documents') }}">
+                📄 Documents
+            </a>
+
+            <a href="{{ url_for('evidence') }}">
+                📁 Evidence
+            </a>
+
+            <a href="{{ url_for('monitoring') }}">
+                🔄 Monitoring
+            </a>
+
+            <a href="{{ url_for('audit_trail') }}">
+                📝 Audit Trail
+            </a>
+
+            <a href="{{ url_for('agent') }}">
+                💬 AI Compliance Agent
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Checklists</h1>
+
+            <div class="user">
+                👤 {{ session.get("user_name", "User") }}
+            </div>
+
+        </div>
+
+
+        <!-- INTRO -->
+
+        <div class="intro">
+
+            <h2>Compliance Checklist</h2>
+
+            <p>
+                Track compliance activities identified from your AI system
+                assessments. Review each task and update its current status.
+            </p>
+
+        </div>
+
+
+        <!-- TASK PANEL -->
+
+        <div class="panel">
+
+            <h2>Compliance Tasks</h2>
+
+
+            {% if tasks %}
+
+                {% for task in tasks %}
+
+                    <div class="task">
+
+                        <!-- TASK HEADER -->
+
+                        <div class="task-header">
+
+                            <h3>
+                                {{ task.task_title }}
+                            </h3>
+
+
+                            <!-- STATUS BUTTON -->
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'update_checklist_status',
+                                    task_id=task.id
+                                ) }}"
+                            >
+
+                                {% if task.status|lower == "completed" %}
+
+                                    <button
+                                        type="submit"
+                                        class="status-button completed-button"
+                                        title="Click to mark this task as pending"
+                                    >
+                                        ✓ Completed
+                                    </button>
+
+                                {% else %}
+
+                                    <button
+                                        type="submit"
+                                        class="status-button pending-button"
+                                        title="Click to mark this task as completed"
+                                    >
+                                        ⏳ Mark Completed
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- AI SYSTEM -->
+
+                        <div class="system-name">
+
+                            🤖 AI System:
+
+                            <strong>
+                                {{ task.system_name }}
+                            </strong>
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <p class="task-description">
+
+                            {{ task.task_description }}
+
+                        </p>
+
+
+                        <!-- DETAILS -->
+
+                        <div class="details">
+
+                            {% if task.priority|lower == "high" %}
+
+                                <span class="badge priority-high">
+                                    High Priority
+                                </span>
+
+                            {% elif task.priority|lower == "medium" %}
+
+                                <span class="badge priority-medium">
+                                    Medium Priority
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge priority-low">
+                                    Low Priority
+                                </span>
+
+                            {% endif %}
+
+
+                            <span class="badge">
+                                Assessment #{{ task.assessment_id }}
+                            </span>
+
+
+                            <span class="badge">
+                                Task #{{ task.id }}
+                            </span>
+
+                        </div>
+
+
+                        <!-- COMPLETED DATE -->
+
+                        {% if task.status|lower == "completed" and task.completed_at %}
+
+                            <div class="completed-date">
+
+                                ✅ Completed on:
+                                {{ task.completed_at }}
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+                <!-- EMPTY STATE -->
+
+                <div class="empty">
+
+                    <h3>
+                        No Checklist Tasks Found
+                    </h3>
+
+                    <p>
+                        Complete an assessment for an AI system to generate
+                        compliance checklist tasks.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
