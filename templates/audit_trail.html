@@ -2,240 +2,281 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+    <title>Audit Trail - EU AI Compliance</title>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
 
-<title>Audit Trail - EU AI Compliance</title>
+        body {
+            background: #f4f7fb;
+            color: #172033;
+        }
 
-<style>
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
+        .sidebar {
+            width: 250px;
+            background: #0b1f3a;
+            color: white;
+            padding: 25px 18px;
+        }
 
-body {
-    background: #f4f7fb;
-    color: #172033;
-}
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
 
-header {
-    background: #0b1f3a;
-    color: white;
-    padding: 20px 40px;
-}
+        .logo span {
+            color: #36b7ff;
+        }
 
-.container {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
 
-.top {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 25px;
-}
+        .menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+        }
 
-.button {
-    background: #1769ff;
-    color: white;
-    padding: 11px 18px;
-    border-radius: 7px;
-    text-decoration: none;
-}
+        .menu a:hover,
+        .menu .active {
+            background: #1769ff;
+            color: white;
+        }
 
-.secondary {
-    background: #64748b;
-}
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
 
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-}
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
+        .topbar h1 {
+            font-size: 28px;
+        }
 
-th,
-td {
-    padding: 15px;
-    text-align: left;
-    border-bottom: 1px solid #e5e7eb;
-}
+        .user {
+            background: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
 
-th {
-    background: #f1f5f9;
-}
+        .intro {
+            background: #0b1f3a;
+            color: white;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
 
-.action {
-    font-weight: bold;
-}
+        .intro p {
+            color: #cbd5e1;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
 
-.login {
-    color: #2563eb;
-}
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            overflow-x: auto;
+        }
 
-.assessment {
-    color: #16a34a;
-}
+        .panel h2 {
+            margin-bottom: 20px;
+        }
 
-.document {
-    color: #9333ea;
-}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-.system {
-    color: #ea580c;
-}
+        th,
+        td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
 
-</style>
+        th {
+            background: #f8fafc;
+            color: #334155;
+        }
 
+        td {
+            color: #475569;
+        }
+
+        .action {
+            font-weight: bold;
+            color: #1769ff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        @media (max-width: 900px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
+<div class="layout">
 
-<h1>📝 Audit Trail</h1>
+    <aside class="sidebar">
 
-</header>
+        <div class="logo">
+            EU <span>AI</span> Compliance
+        </div>
 
+        <nav class="menu">
 
-<div class="container">
+            <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+            <a href="{{ url_for('ai_systems') }}">🤖 AI Systems</a>
+            <a href="{{ url_for('assessments') }}">📋 Assessments</a>
+            <a href="{{ url_for('requirements') }}">✅ Requirements</a>
+            <a href="{{ url_for('checklists') }}">☑️ Checklists</a>
+            <a href="{{ url_for('documents') }}">📄 Documents</a>
+            <a href="{{ url_for('evidence') }}">📁 Evidence</a>
+            <a href="{{ url_for('monitoring') }}">🔄 Monitoring</a>
+            <a href="{{ url_for('audit_trail') }}" class="active">📝 Audit Trail</a>
+            <a href="{{ url_for('agent') }}">💬 AI Compliance Agent</a>
 
-<div class="top">
+        </nav>
 
-<h2>System Activity Log</h2>
+    </aside>
 
-<a href="/dashboard" class="button secondary">
+    <main class="main">
 
-← Dashboard
+        <div class="topbar">
 
-</a>
+            <h1>Audit Trail</h1>
 
-</div>
+            <div class="user">
+                👤 {{ user_name }}
+            </div>
 
+        </div>
 
-<div class="card">
+        <div class="intro">
 
-<p>
+            <h2>Activity & Audit History</h2>
 
-Track important activities performed inside the
-EU AI Compliance Generator.
+            <p>
+                Review important actions and activities performed
+                within the EU AI Compliance application.
+            </p>
 
-</p>
+        </div>
 
+        <div class="panel">
 
-<table>
+            <h2>Audit Logs</h2>
 
-<tr>
+            {% if audit_logs %}
 
-<th>Date & Time</th>
+                <table>
 
-<th>User</th>
+                    <thead>
 
-<th>Action</th>
+                        <tr>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                            <th>Date</th>
+                        </tr>
 
-<th>Details</th>
+                    </thead>
 
-</tr>
+                    <tbody>
 
+                        {% for log in audit_logs %}
 
-<tr>
+                            <tr>
 
-<td>2026-09-07 10:30</td>
+                                <td>
+                                    {{ log.user_name }}
+                                </td>
 
-<td>Admin</td>
+                                <td class="action">
+                                    {{ log.action }}
+                                </td>
 
-<td class="login">
+                                <td>
+                                    {{ log.details }}
+                                </td>
 
-Login
+                                <td>
+                                    {{ log.created_at }}
+                                </td>
 
-</td>
+                            </tr>
 
-<td>
+                        {% endfor %}
 
-User logged into the system
+                    </tbody>
 
-</td>
+                </table>
 
-</tr>
+            {% else %}
 
+                <div class="empty">
 
-<tr>
+                    <h3>No Audit Logs</h3>
 
-<td>2026-09-07 10:35</td>
+                    <p>
+                        Application activity will appear here
+                        once actions are recorded.
+                    </p>
 
-<td>Admin</td>
+                </div>
 
-<td class="system">
+            {% endif %}
 
-AI System Added
+        </div>
 
-</td>
-
-<td>
-
-AI Recruitment Screening System
-
-</td>
-
-</tr>
-
-
-<tr>
-
-<td>2026-09-07 10:40</td>
-
-<td>Admin</td>
-
-<td class="assessment">
-
-Assessment Completed
-
-</td>
-
-<td>
-
-Risk assessment generated
-
-</td>
-
-</tr>
-
-
-<tr>
-
-<td>2026-09-07 10:45</td>
-
-<td>Admin</td>
-
-<td class="document">
-
-Document Generated
-
-</td>
-
-<td>
-
-Compliance report downloaded
-
-</td>
-
-</tr>
-
-</table>
-
-</div>
+    </main>
 
 </div>
 

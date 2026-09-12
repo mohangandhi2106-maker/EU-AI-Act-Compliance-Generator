@@ -23,10 +23,28 @@ from services.document_generator import generate_compliance_pdf
 from agents.compliance_agent import get_compliance_response
 
 from werkzeug.security import check_password_hash
+from werkzeug.utils import secure_filename
 
 from ai_system import create_ai_system, get_ai_systems
 
+from services.assessment_service import run_assessment
+
+from services.evidence_service import (
+    create_evidence,
+    get_evidence
+)
+
+from services.monitoring_service import (
+    get_monitoring_records
+)
+
+from services.audit_service import (
+    create_audit_log,
+    get_audit_logs
+)
+
 import os
+from uuid import uuid4
 
 
 # ==========================================
@@ -45,7 +63,9 @@ app.secret_key = "eu-ai-compliance-secret-key"
 @app.route("/")
 def home():
 
-    return redirect(url_for("login"))
+    return redirect(
+        url_for("login")
+    )
 
 
 # ==========================================
@@ -76,7 +96,10 @@ def test_db():
 # REGISTER
 # ==========================================
 
-@app.route("/register", methods=["GET", "POST"])
+@app.route(
+    "/register",
+    methods=["GET", "POST"]
+)
 def register():
 
     if request.method == "POST":
@@ -88,7 +111,9 @@ def register():
 
         try:
 
-            company_id = create_company(company_name)
+            company_id = create_company(
+                company_name
+            )
 
             create_user(
                 company_id,
@@ -97,20 +122,29 @@ def register():
                 password
             )
 
-            return redirect(url_for("login"))
+            return redirect(
+                url_for("login")
+            )
 
         except Exception as e:
 
-            return f"Registration failed: {str(e)}"
+            return (
+                f"Registration failed: {str(e)}"
+            )
 
-    return render_template("register.html")
+    return render_template(
+        "register.html"
+    )
 
 
 # ==========================================
 # LOGIN
 # ==========================================
 
-@app.route("/login", methods=["GET", "POST"])
+@app.route(
+    "/login",
+    methods=["GET", "POST"]
+)
 def login():
 
     if request.method == "POST":
@@ -122,7 +156,9 @@ def login():
 
             connection = get_db_connection()
 
-            cursor = connection.cursor(dictionary=True)
+            cursor = connection.cursor(
+                dictionary=True
+            )
 
             query = """
                 SELECT *
@@ -151,6 +187,22 @@ def login():
                     session["company_id"] = user["company_id"]
                     session["user_name"] = user["name"]
 
+                    # Audit login
+                    try:
+
+                        create_audit_log(
+                            company_id=user["company_id"],
+                            user_id=user["id"],
+                            action="User Login",
+                            details=(
+                                f"User '{user['name']}' "
+                                f"logged into the application."
+                            )
+                        )
+
+                    except Exception:
+                        pass
+
                     return redirect(
                         url_for("dashboard")
                     )
@@ -159,9 +211,13 @@ def login():
 
         except Exception as e:
 
-            return f"Login failed: {str(e)}"
+            return (
+                f"Login failed: {str(e)}"
+            )
 
-    return render_template("login.html")
+    return render_template(
+        "login.html"
+    )
 
 
 # ==========================================
@@ -189,7 +245,10 @@ def dashboard():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        # AI Systems Count
+        # ==================================
+        # AI SYSTEM COUNT
+        # ==================================
+
         cursor.execute(
             """
             SELECT COUNT(*)
@@ -201,7 +260,10 @@ def dashboard():
 
         ai_count = cursor.fetchone()[0]
 
-        # Assessments Count
+        # ==================================
+        # ASSESSMENT COUNT
+        # ==================================
+
         cursor.execute(
             """
             SELECT COUNT(*)
@@ -213,7 +275,10 @@ def dashboard():
 
         assessment_count = cursor.fetchone()[0]
 
-        # Potential Risk Count
+        # ==================================
+        # POTENTIAL RISK COUNT
+        # ==================================
+
         cursor.execute(
             """
             SELECT COUNT(*)
@@ -232,20 +297,28 @@ def dashboard():
         cursor.close()
         connection.close()
 
-        # Generated documents count
+        # ==================================
+        # DOCUMENT COUNT
+        # ==================================
+
         documents_folder = "generated_documents"
 
-        if os.path.exists(documents_folder):
+        if os.path.exists(
+            documents_folder
+        ):
 
             document_count = len(
                 [
                     file
-                    for file in os.listdir(documents_folder)
+                    for file in os.listdir(
+                        documents_folder
+                    )
                     if file.lower().endswith(".pdf")
                 ]
             )
 
     except Exception:
+
         pass
 
     return render_template(
@@ -265,7 +338,10 @@ def dashboard():
 # AI SYSTEMS
 # ==========================================
 
-@app.route("/ai-systems", methods=["GET", "POST"])
+@app.route(
+    "/ai-systems",
+    methods=["GET", "POST"]
+)
 def ai_systems():
 
     if "user_id" not in session:
@@ -276,12 +352,27 @@ def ai_systems():
 
     company_id = session["company_id"]
 
+    # ==================================
+    # CREATE AI SYSTEM
+    # ==================================
+
     if request.method == "POST":
 
-        system_name = request.form["system_name"]
-        purpose = request.form["purpose"]
-        users = request.form["users"]
-        data_used = request.form["data_used"]
+        system_name = request.form[
+            "system_name"
+        ]
+
+        purpose = request.form[
+            "purpose"
+        ]
+
+        users = request.form[
+            "users"
+        ]
+
+        data_used = request.form[
+            "data_used"
+        ]
 
         deployment_location = request.form[
             "deployment_location"
@@ -289,7 +380,7 @@ def ai_systems():
 
         try:
 
-            create_ai_system(
+            ai_system_id = create_ai_system(
                 company_id,
                 system_name,
                 purpose,
@@ -297,6 +388,24 @@ def ai_systems():
                 data_used,
                 deployment_location
             )
+
+            # Audit log
+            try:
+
+                create_audit_log(
+                    company_id=company_id,
+                    user_id=session["user_id"],
+                    action="AI System Created",
+                    details=(
+                        f"AI system '{system_name}' "
+                        f"was created. "
+                        f"AI System ID: {ai_system_id}"
+                    )
+                )
+
+            except Exception:
+
+                pass
 
             return redirect(
                 url_for("ai_systems")
@@ -307,6 +416,10 @@ def ai_systems():
             return (
                 f"AI System creation failed: {str(e)}"
             )
+
+    # ==================================
+    # GET AI SYSTEMS
+    # ==================================
 
     try:
 
@@ -327,7 +440,7 @@ def ai_systems():
 
 
 # ==========================================
-# ASSESSMENTS - ALL ASSESSMENTS
+# ASSESSMENTS - ALL
 # ==========================================
 
 @app.route("/assessments")
@@ -449,7 +562,7 @@ def assessment(ai_system_id):
             )
 
         # ==================================
-        # SUBMIT ASSESSMENT
+        # POST - SUBMIT ASSESSMENT
         # ==================================
 
         if request.method == "POST":
@@ -502,7 +615,7 @@ def assessment(ai_system_id):
             )
 
             # ==================================
-            # SAVE ASSESSMENT
+            # CREATE ASSESSMENT
             # ==================================
 
             assessment_id = create_assessment(
@@ -559,6 +672,28 @@ def assessment(ai_system_id):
                 )
 
             # ==================================
+            # AUDIT LOG
+            # ==================================
+
+            try:
+
+                create_audit_log(
+                    company_id=company_id,
+                    user_id=session["user_id"],
+                    action="Assessment Submitted",
+                    details=(
+                        f"Assessment ID: {assessment_id}. "
+                        f"AI System: "
+                        f"{ai_system['system_name']}. "
+                        f"Preliminary Risk: {risk_level}."
+                    )
+                )
+
+            except Exception:
+
+                pass
+
+            # ==================================
             # AI EXPLANATION
             # ==================================
 
@@ -581,7 +716,6 @@ Do not make a definitive legal classification.
 
 Recommend human or legal review where appropriate.
 """
-
             )
 
             # ==================================
@@ -591,7 +725,9 @@ Recommend human or legal review where appropriate.
             return render_template(
                 "result.html",
                 assessment_id=assessment_id,
-                system_name=ai_system["system_name"],
+                system_name=ai_system[
+                    "system_name"
+                ],
                 ai_system_id=ai_system_id,
                 risk_level=risk_level,
                 obligations=obligations,
@@ -604,13 +740,17 @@ Recommend human or legal review where appropriate.
 
         return render_template(
             "assessment.html",
-            system_name=ai_system["system_name"],
+            system_name=ai_system[
+                "system_name"
+            ],
             ai_system_id=ai_system_id
         )
 
     except Exception as e:
 
-        return f"Assessment failed: {str(e)}"
+        return (
+            f"Assessment failed: {str(e)}"
+        )
 
 
 # ==========================================
@@ -726,7 +866,9 @@ def requirements():
 # CHECKLIST - SINGLE AI SYSTEM
 # ==========================================
 
-@app.route("/checklist/<int:ai_system_id>")
+@app.route(
+    "/checklist/<int:ai_system_id>"
+)
 def checklist(ai_system_id):
 
     if "user_id" not in session:
@@ -843,14 +985,18 @@ def checklist(ai_system_id):
         return render_template(
             "checklist.html",
             obligations=obligations,
-            system_name=ai_system["system_name"],
+            system_name=ai_system[
+                "system_name"
+            ],
             ai_system_id=ai_system_id,
             assessment_id=assessment_data["id"]
         )
 
     except Exception as e:
 
-        return f"Checklist failed: {str(e)}"
+        return (
+            f"Checklist failed: {str(e)}"
+        )
 
 
 # ==========================================
@@ -953,6 +1099,26 @@ def update_checklist_status(task_id):
 
         connection.commit()
 
+        # ==================================
+        # AUDIT LOG
+        # ==================================
+
+        try:
+
+            create_audit_log(
+                company_id=company_id,
+                user_id=session["user_id"],
+                action="Checklist Status Updated",
+                details=(
+                    f"Task ID {task_id} "
+                    f"status changed to {new_status}."
+                )
+            )
+
+        except Exception:
+
+            pass
+
         return redirect(
             url_for("checklists")
         )
@@ -960,6 +1126,7 @@ def update_checklist_status(task_id):
     except Exception as e:
 
         if connection:
+
             connection.rollback()
 
         return (
@@ -969,14 +1136,16 @@ def update_checklist_status(task_id):
     finally:
 
         if cursor:
+
             cursor.close()
 
         if connection:
+
             connection.close()
 
 
 # ==========================================
-# CHECKLISTS - ALL CHECKLISTS
+# CHECKLISTS - ALL
 # ==========================================
 
 @app.route("/checklists")
@@ -1156,10 +1325,34 @@ def generate_document(assessment_id):
         # ==================================
 
         file_path = generate_compliance_pdf(
-            assessment_data["system_name"],
+            assessment_data[
+                "system_name"
+            ],
             risk_level,
             obligations
         )
+
+        # ==================================
+        # AUDIT LOG
+        # ==================================
+
+        try:
+
+            create_audit_log(
+                company_id=company_id,
+                user_id=session["user_id"],
+                action="Compliance Document Generated",
+                details=(
+                    f"PDF generated for "
+                    f"assessment ID {assessment_id}. "
+                    f"AI System: "
+                    f"{assessment_data['system_name']}."
+                )
+            )
+
+        except Exception:
+
+            pass
 
         return send_file(
             file_path,
@@ -1174,7 +1367,7 @@ def generate_document(assessment_id):
 
 
 # ==========================================
-# DOCUMENTS - GENERATED DOCUMENTS
+# DOCUMENTS
 # ==========================================
 
 @app.route("/documents")
@@ -1316,10 +1509,13 @@ def agent():
 
 
 # ==========================================
-# EVIDENCE PAGE
+# EVIDENCE
 # ==========================================
 
-@app.route("/evidence")
+@app.route(
+    "/evidence",
+    methods=["GET", "POST"]
+)
 def evidence():
 
     if "user_id" not in session:
@@ -1328,17 +1524,224 @@ def evidence():
             url_for("login")
         )
 
-    return render_template(
-        "evidence.html",
-        user_name=session.get(
-            "user_name",
-            "User"
+    company_id = session["company_id"]
+    user_id = session["user_id"]
+
+    try:
+
+        # ==================================
+        # POST - UPLOAD EVIDENCE
+        # ==================================
+
+        if request.method == "POST":
+
+            evidence_name = request.form.get(
+                "evidence_name",
+                ""
+            ).strip()
+
+            description = request.form.get(
+                "description",
+                ""
+            ).strip()
+
+            ai_system_id = request.form.get(
+                "ai_system_id",
+                ""
+            ).strip()
+
+            evidence_file = request.files.get(
+                "evidence_file"
+            )
+
+            if not evidence_name:
+
+                return (
+                    "Evidence title is required!"
+                )
+
+            if not ai_system_id:
+
+                return (
+                    "AI System ID is required!"
+                )
+
+            try:
+
+                ai_system_id = int(
+                    ai_system_id
+                )
+
+            except ValueError:
+
+                return (
+                    "Invalid AI System ID!"
+                )
+
+            # ==================================
+            # CHECK AI SYSTEM
+            # ==================================
+
+            connection = get_db_connection()
+
+            cursor = connection.cursor(
+                dictionary=True
+            )
+
+            cursor.execute(
+                """
+                SELECT
+                    id,
+                    system_name
+                FROM ai_systems
+                WHERE id = %s
+                AND company_id = %s
+                """,
+                (
+                    ai_system_id,
+                    company_id
+                )
+            )
+
+            ai_system = cursor.fetchone()
+
+            cursor.close()
+            connection.close()
+
+            if not ai_system:
+
+                return (
+                    "AI system not found or access denied!",
+                    404
+                )
+
+            # ==================================
+            # SAVE FILE
+            # ==================================
+
+            saved_file_name = None
+
+            if (
+                evidence_file
+                and evidence_file.filename
+            ):
+
+                original_name = secure_filename(
+                    evidence_file.filename
+                )
+
+                if not original_name:
+
+                    return (
+                        "Invalid file name!"
+                    )
+
+                extension = os.path.splitext(
+                    original_name
+                )[1].lower()
+
+                allowed_extensions = {
+                    ".pdf",
+                    ".doc",
+                    ".docx",
+                    ".txt",
+                    ".csv",
+                    ".xlsx",
+                    ".xls",
+                    ".png",
+                    ".jpg",
+                    ".jpeg"
+                }
+
+                if extension not in allowed_extensions:
+
+                    return (
+                        "Unsupported file type!"
+                    )
+
+                os.makedirs(
+                    "uploads",
+                    exist_ok=True
+                )
+
+                saved_file_name = (
+                    f"{uuid4().hex}_"
+                    f"{original_name}"
+                )
+
+                file_path = os.path.join(
+                    "uploads",
+                    saved_file_name
+                )
+
+                evidence_file.save(
+                    file_path
+                )
+
+            # ==================================
+            # SAVE DATABASE RECORD
+            # ==================================
+
+            evidence_id = create_evidence(
+                company_id=company_id,
+                ai_system_id=ai_system_id,
+                evidence_name=evidence_name,
+                description=description,
+                file_name=saved_file_name
+            )
+
+            # ==================================
+            # AUDIT LOG
+            # ==================================
+
+            try:
+
+                create_audit_log(
+                    company_id=company_id,
+                    user_id=user_id,
+                    action="Evidence Uploaded",
+                    details=(
+                        f"Evidence '{evidence_name}' "
+                        f"added for AI system "
+                        f"'{ai_system['system_name']}'. "
+                        f"Evidence ID: {evidence_id}."
+                    )
+                )
+
+            except Exception:
+
+                pass
+
+            return redirect(
+                url_for("evidence")
+            )
+
+        # ==================================
+        # GET - EVIDENCE LIST
+        # ==================================
+
+        evidence_list = get_evidence(
+            company_id
         )
-    )
+
+        return render_template(
+            "evidence.html",
+            user_name=session.get(
+                "user_name",
+                "User"
+            ),
+            evidence_list=evidence_list
+        )
+
+    except Exception as e:
+
+        return (
+            f"Evidence operation failed: {str(e)}"
+        )
 
 
 # ==========================================
-# MONITORING PAGE
+# MONITORING
 # ==========================================
 
 @app.route("/monitoring")
@@ -1350,17 +1753,34 @@ def monitoring():
             url_for("login")
         )
 
-    return render_template(
-        "monitoring.html",
-        user_name=session.get(
-            "user_name",
-            "User"
+    company_id = session["company_id"]
+
+    try:
+
+        monitoring_records = (
+            get_monitoring_records(
+                company_id
+            )
         )
-    )
+
+        return render_template(
+            "monitoring.html",
+            user_name=session.get(
+                "user_name",
+                "User"
+            ),
+            monitoring_records=monitoring_records
+        )
+
+    except Exception as e:
+
+        return (
+            f"Monitoring operation failed: {str(e)}"
+        )
 
 
 # ==========================================
-# AUDIT TRAIL PAGE
+# AUDIT TRAIL
 # ==========================================
 
 @app.route("/audit-trail")
@@ -1372,13 +1792,28 @@ def audit_trail():
             url_for("login")
         )
 
-    return render_template(
-        "audit_trail.html",
-        user_name=session.get(
-            "user_name",
-            "User"
+    company_id = session["company_id"]
+
+    try:
+
+        audit_logs = get_audit_logs(
+            company_id
         )
-    )
+
+        return render_template(
+            "audit_trail.html",
+            user_name=session.get(
+                "user_name",
+                "User"
+            ),
+            audit_logs=audit_logs
+        )
+
+    except Exception as e:
+
+        return (
+            f"Audit Trail operation failed: {str(e)}"
+        )
 
 
 # ==========================================
@@ -1387,6 +1822,29 @@ def audit_trail():
 
 @app.route("/logout")
 def logout():
+
+    if "user_id" in session:
+
+        try:
+
+            create_audit_log(
+                company_id=session.get(
+                    "company_id"
+                ),
+                user_id=session.get(
+                    "user_id"
+                ),
+                action="User Logout",
+                details=(
+                    f"User '"
+                    f"{session.get('user_name', 'User')}' "
+                    f"logged out."
+                )
+            )
+
+        except Exception:
+
+            pass
 
     session.clear()
 
