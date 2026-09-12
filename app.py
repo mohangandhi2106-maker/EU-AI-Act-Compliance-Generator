@@ -1530,6 +1530,32 @@ def evidence():
     try:
 
         # ==================================
+        # GET AI SYSTEMS FOR DROPDOWN
+        # ==================================
+
+        connection = get_db_connection()
+
+        cursor = connection.cursor(
+            dictionary=True
+        )
+
+        cursor.execute(
+            """
+            SELECT id, system_name
+            FROM ai_systems
+            WHERE company_id = %s
+            ORDER BY system_name ASC
+            """,
+            (company_id,)
+        )
+
+        systems = cursor.fetchall()
+
+        cursor.close()
+        connection.close()
+
+
+        # ==================================
         # POST - UPLOAD EVIDENCE
         # ==================================
 
@@ -1554,17 +1580,17 @@ def evidence():
                 "evidence_file"
             )
 
+            # ------------------------------
+            # VALIDATION
+            # ------------------------------
+
             if not evidence_name:
 
-                return (
-                    "Evidence title is required!"
-                )
+                return "Evidence title is required!"
 
             if not ai_system_id:
 
-                return (
-                    "AI System ID is required!"
-                )
+                return "Please select an AI System!"
 
             try:
 
@@ -1574,12 +1600,10 @@ def evidence():
 
             except ValueError:
 
-                return (
-                    "Invalid AI System ID!"
-                )
+                return "Invalid AI System selection!"
 
             # ==================================
-            # CHECK AI SYSTEM
+            # CHECK AI SYSTEM OWNERSHIP
             # ==================================
 
             connection = get_db_connection()
@@ -1632,9 +1656,7 @@ def evidence():
 
                 if not original_name:
 
-                    return (
-                        "Invalid file name!"
-                    )
+                    return "Invalid file name!"
 
                 extension = os.path.splitext(
                     original_name
@@ -1655,9 +1677,7 @@ def evidence():
 
                 if extension not in allowed_extensions:
 
-                    return (
-                        "Unsupported file type!"
-                    )
+                    return "Unsupported file type!"
 
                 os.makedirs(
                     "uploads",
@@ -1679,7 +1699,7 @@ def evidence():
                 )
 
             # ==================================
-            # SAVE DATABASE RECORD
+            # SAVE TO DATABASE
             # ==================================
 
             evidence_id = create_evidence(
@@ -1717,7 +1737,7 @@ def evidence():
             )
 
         # ==================================
-        # GET - EVIDENCE LIST
+        # GET EVIDENCE LIST
         # ==================================
 
         evidence_list = get_evidence(
@@ -1730,6 +1750,7 @@ def evidence():
                 "user_name",
                 "User"
             ),
+            systems=systems,
             evidence_list=evidence_list
         )
 
@@ -1738,46 +1759,6 @@ def evidence():
         return (
             f"Evidence operation failed: {str(e)}"
         )
-
-
-# ==========================================
-# MONITORING
-# ==========================================
-
-@app.route("/monitoring")
-def monitoring():
-
-    if "user_id" not in session:
-
-        return redirect(
-            url_for("login")
-        )
-
-    company_id = session["company_id"]
-
-    try:
-
-        monitoring_records = (
-            get_monitoring_records(
-                company_id
-            )
-        )
-
-        return render_template(
-            "monitoring.html",
-            user_name=session.get(
-                "user_name",
-                "User"
-            ),
-            monitoring_records=monitoring_records
-        )
-
-    except Exception as e:
-
-        return (
-            f"Monitoring operation failed: {str(e)}"
-        )
-
 
 # ==========================================
 # AUDIT TRAIL
